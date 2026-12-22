@@ -1,0 +1,8 @@
+{
+  "name": "k8s-node-practice",
+  "version": "1.0.0",
+  "description": "A tiny two-page Node.js app for Kubernetes practice",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}
