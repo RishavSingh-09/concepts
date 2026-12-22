@@ -37,12 +37,17 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh 'kubectl set image deployment/practice-concept practice-concept=$IMAGE:$TAG'
+
                 sh 'kubectl rollout status deployment/practice-concept --timeout=120s'
             }
         }
     }
 
     post {
+        failure {
+            sh 'kubectl rollout undo deployment/practice-concept'
+        }
+
         always {
             sh 'docker logout || true'
         }
